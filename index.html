@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClawIntel — Autonomous Multi-Agent Intelligence for Digital Asset Investigation</title>
+  <meta name="description" content="ClawIntel is an AI-powered intelligence network of 5 specialized agents that investigate, simulate, and evaluate digital assets across multiple blockchains in real time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #06060a;
+      --bg-secondary: #0a0a12;
+      --bg-card: #0f0f1a;
+      --bg-card-hover: #131320;
+      --bg-nav: rgba(6,6,10,0.8);
+      --border: #1a1a2e;
+      --border-hover: #2a2a4a;
+      --text-primary: #f0f0f5;
+      --text-secondary: #8a8aa0;
+      --text-muted: #5a5a70;
+      --accent-blue: #4a6cf7;
+      --accent-blue-glow: rgba(74,108,247,0.3);
+      --accent-coral: #e85d4e;
+      --accent-coral-glow: rgba(232,93,78,0.3);
+      --accent-cyan: #00d4ff;
+      --accent-amber: #f59e0b;
+      --accent-purple: #a855f7;
+      --accent-green: #22c55e;
+      --accent-gold: #fbbf24;
+      --safe: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow-card: rgba(0,0,0,0.3);
+      --demo-bg: #0f0f1a;
+      --demo-header-bg: #0a0a12;
+      --hero-grad-start: rgba(74,108,247,0.02);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8f9fc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f0f2f8;
+      --bg-nav: rgba(248,249,252,0.9);
+      --border: #e2e4ea;
+      --border-hover: #c5c8d4;
+      --text-primary: #0f1117;
+      --text-secondary: #5a5f70;
+      --text-muted: #8a8f9e;
+      --accent-blue: #4a6cf7;
+      --accent-blue-glow: rgba(74,108,247,0.15);
+      --accent-coral: #e85d4e;
+      --accent-coral-glow: rgba(232,93,78,0.15);
+      --shadow-card: rgba(0,0,0,0.06);
+      --demo-bg: #ffffff;
+      --demo-header-bg: #f0f2f8;
+      --hero-grad-start: rgba(74,108,247,0.04);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter',sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* THEME TOGGLE */
+    .theme-toggle {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-nav);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s ease;
+    }
+    .nav-left { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .nav-logo svg { width: 32px; height: 32px; }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent-blue); }
+    .nav-cta {
+      padding: 0.5rem 1rem;
+      background: var(--accent-blue);
+      color: white !important;
+      border-radius: 8px;
+      font-size: 0.8rem !important;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: #3b5bdb; }
+    @media(max-width:768px){ .nav-links { display: none; } }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      overflow: hidden;
+    }
+    .hero-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+    .hero-logo {
+      width: 140px; height: 140px;
+      margin: 0 auto 2rem;
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .hero-logo svg { width: 100%; height: 100%; filter: drop-shadow(0 0 40px var(--accent-blue-glow)); }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(74,108,247,0.08);
+      border: 1px solid rgba(74,108,247,0.3);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent-blue);
+      margin-bottom: 1.5rem;
+      font-family: 'JetBrains Mono',monospace;
+    }
+    .hero-badge .pulse {
+      width: 8px; height: 8px;
+      background: var(--accent-coral);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.3)} }
+    .hero h1 {
+      font-size: clamp(2.5rem,6vw,4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-coral) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem,2vw,1.25rem);
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.75rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter',sans-serif;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue),#3b5bdb);
+      color: white;
+      box-shadow: 0 4px 20px var(--accent-blue-glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-blue-glow); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-hover);
+    }
+    .btn-secondary:hover { border-color: var(--accent-blue); background: rgba(74,108,247,0.05); }
+    .btn-sm { padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: 8px; }
+    .hero-stats {
+      display: flex;
+      gap: 3.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; position: relative; }
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      font-family: 'JetBrains Mono',monospace;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 0.25rem;
+    }
+
+    .section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-label {
+      font-family: 'JetBrains Mono',monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-blue);
+      margin-bottom: 1rem;
+    }
+    .section h2 { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 700; margin-bottom: 1rem; }
+    .section p.lead { color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+    .threats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1rem; }
+    .threat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 8px var(--shadow-card);
+    }
+    .threat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg,transparent,var(--accent-coral),transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .threat-card:hover::before { opacity: 1; }
+    .threat-card:hover { border-color: var(--border-hover); transform: translateY(-4px); background: var(--bg-card-hover); }
+    .threat-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .threat-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .threat-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+
+    .agents-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 1.25rem; }
+    .agent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: default;
+      box-shadow: 0 2px 8px var(--shadow-card);
+    }
+    .agent-card:hover { transform: translateY(-6px); border-color: var(--border-hover); }
+    .agent-card.nova:hover { box-shadow: 0 20px 40px rgba(0,212,255,0.08); border-color: rgba(0,212,255,0.25); }
+    .agent-card.atlas:hover { box-shadow: 0 20px 40px rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.25); }
+    .agent-card.vega:hover { box-shadow: 0 20px 40px rgba(168,85,247,0.08); border-color: rgba(168,85,247,0.25); }
+    .agent-card.echo:hover { box-shadow: 0 20px 40px rgba(34,197,94,0.08); border-color: rgba(34,197,94,0.25); }
+    .agent-card.orion:hover { box-shadow: 0 20px 40px rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.25); }
+    .agent-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .agent-avatar {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono',monospace;
+    }
+    .nova .agent-avatar { background: rgba(0,212,255,0.1); color: var(--accent-cyan); }
+    .atlas .agent-avatar { background: rgba(245,158,11,0.1); color: var(--accent-amber); }
+    .vega .agent-avatar { background: rgba(168,85,247,0.1); color: var(--accent-purple); }
+    .echo .agent-avatar { background: rgba(34,197,94,0.1); color: var(--accent-green); }
+    .orion .agent-avatar { background: rgba(251,191,36,0.1); color: var(--accent-gold); }
+    .agent-name { font-size: 1.1rem; font-weight: 700; }
+    .agent-role { font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono',monospace; }
+    .agent-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem; }
+    .agent-capabilities { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .agent-cap {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      background: rgba(128,128,128,0.05);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono',monospace;
+    }
+    .agent-quote {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .pipeline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 2.5rem 2rem;
+      background: var(--bg-card);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px var(--shadow-card);
+    }
+    .pipeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      min-width: 110px;
+    }
+    .pipeline-step .num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent-blue);
+      font-family: 'JetBrains Mono',monospace;
+      transition: all 0.3s;
+    }
+    .pipeline-step:hover .num { border-color: var(--accent-blue); box-shadow: 0 0 20px var(--accent-blue-glow); }
+    .pipeline-step p { font-size: 0.78rem; color: var(--text-secondary); text-align: center; font-weight: 500; }
+    .pipeline-arrow { color: var(--text-muted); font-size: 1.2rem; opacity: 0.5; }
+
+    .interfaces-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.5rem; }
+    .interface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px var(--shadow-card);
+    }
+    .interface-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+    .interface-preview {
+      height: 180px;
+      background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .interface-preview::after {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, var(--accent-blue-glow), transparent 70%);
+      opacity: 0.3;
+    }
+    .interface-preview .icon { font-size: 3rem; z-index: 1; }
+    .interface-body { padding: 1.5rem; }
+    .interface-body h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .interface-body p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+    .interface-features { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .interface-features span {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      background: rgba(74,108,247,0.08);
+      color: var(--accent-blue);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono',monospace;
+    }
+
+    /* ROADMAP */
+    .roadmap-wrap { position: relative; max-width: 900px; margin: 0 auto; }
+    .roadmap-line {
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-blue), var(--accent-coral), var(--accent-purple), var(--accent-green));
+      transform: translateX(-50%);
+      opacity: 0.25;
+    }
+    .roadmap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .roadmap-item:nth-child(even) { flex-direction: row-reverse; text-align: right; }
+    .roadmap-item:nth-child(even) .roadmap-content { text-align: right; }
+    .roadmap-item:nth-child(even) .roadmap-features { justify-content: flex-end; }
+    .roadmap-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--accent-blue);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+      margin-top: 0.5rem;
+      box-shadow: 0 0 15px var(--accent-blue-glow);
+    }
+    .roadmap-item:nth-child(2) .roadmap-dot { border-color: var(--accent-coral); box-shadow: 0 0 15px var(--accent-coral-glow); }
+    .roadmap-item:nth-child(3) .roadmap-dot { border-color: var(--accent-purple); }
+    .roadmap-item:nth-child(4) .roadmap-dot { border-color: var(--accent-green); }
+    .roadmap-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      flex: 1;
+      max-width: 420px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px var(--shadow-card);
+      position: relative;
+    }
+    .roadmap-content:hover { border-color: var(--border-hover); }
+    .roadmap-phase {
+      font-family: 'JetBrains Mono',monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-blue);
+      margin-bottom: 0.5rem;
+    }
+    .roadmap-item:nth-child(2) .roadmap-phase { color: var(--accent-coral); }
+    .roadmap-item:nth-child(3) .roadmap-phase { color: var(--accent-purple); }
+    .roadmap-item:nth-child(4) .roadmap-phase { color: var(--accent-green); }
+    .roadmap-content h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .roadmap-content > p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+    .roadmap-features { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .roadmap-features span {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      background: rgba(128,128,128,0.05);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-secondary);
+    }
+
+    /* CURRENT PHASE BADGE */
+    .current-badge {
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--accent-coral), #d9463a);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono',monospace;
+      box-shadow: 0 2px 10px var(--accent-coral-glow);
+      animation: pulse-badge 2s infinite;
+    }
+    @keyframes pulse-badge {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    .chains-grid { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .chain-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px var(--shadow-card);
+    }
+    .chain-badge:hover { border-color: var(--accent-blue); background: rgba(74,108,247,0.05); transform: translateY(-2px); }
+
+    .cta-section {
+      text-align: center;
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, transparent, rgba(74,108,247,0.03), transparent);
+    }
+    .cta-section h2 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; margin-bottom: 1rem; }
+    .cta-section > p { color: var(--text-secondary); max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; }
+    .social-links { display: flex; gap: 1rem; justify-content: center; margin-top: 2.5rem; }
+    .social-link {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px var(--shadow-card);
+    }
+    .social-link:hover { border-color: var(--accent-blue); color: var(--accent-blue); transform: translateY(-3px); }
+    .social-link svg { width: 20px; height: 20px; fill: currentColor; }
+
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--accent-blue); }
+
+    .verdict-demo { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+    .verdict-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono',monospace;
+    }
+    .verdict-safe { background: rgba(34,197,94,0.1); color: var(--safe); border: 1px solid rgba(34,197,94,0.2); }
+    .verdict-warn { background: rgba(245,158,11,0.1); color: var(--warning); border: 1px solid rgba(245,158,11,0.2); }
+    .verdict-risk { background: rgba(239,68,68,0.1); color: var(--danger); border: 1px solid rgba(239,68,68,0.2); }
+
+    .demo-section {
+      background: var(--demo-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      margin: 2rem auto 0;
+      max-width: 900px;
+      box-shadow: 0 2px 8px var(--shadow-card);
+    }
+    .demo-header {
+      padding: 1rem 1.5rem;
+      background: var(--demo-header-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .demo-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .demo-dot.red { background: #ff5f56; }
+    .demo-dot.yellow { background: #ffbd2e; }
+    .demo-dot.green { background: #27c93f; }
+    .demo-header span { font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono',monospace; margin-left: 0.5rem; }
+    .demo-body { padding: 2.5rem 2rem; text-align: center; }
+    .demo-body > p { color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    /* DESKTOP WARNING */
+    .desktop-warning {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      justify-content: center;
+      padding: 0.75rem 1.25rem;
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 0.85rem;
+      color: var(--warning);
+    }
+    .desktop-warning svg { flex-shrink: 0; }
+
+    .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media(max-width:768px){
+      .roadmap-line { left: 20px; }
+      .roadmap-item, .roadmap-item:nth-child(even) { flex-direction: row; text-align: left; padding-left: 2.5rem; }
+      .roadmap-item:nth-child(even) .roadmap-content { text-align: left; }
+      .roadmap-item:nth-child(even) .roadmap-features { justify-content: flex-start; }
+      .hero-stats { gap: 2rem; }
+      .section { padding: 4rem 1.5rem; }
+      .hero { padding-top: 7rem; }
+      .pipeline { padding: 1.5rem 1rem; }
+      .pipeline-step { min-width: 80px; padding: 0.5rem; }
+      .nav-left { gap: 0.75rem; }
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-left">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 20L170 60V140L100 180L30 140V60L100 20Z" stroke="#4a6cf7" stroke-width="2" fill="none"/>
+          <path d="M100 20L170 60V140L100 180L30 140V60L100 20Z" stroke="#4a6cf7" stroke-width="1" fill="rgba(74,108,247,0.05)"/>
+          <circle cx="100" cy="55" r="8" fill="#e85d4e"/>
+          <circle cx="70" cy="75" r="6" fill="#e85d4e"/>
+          <circle cx="130" cy="75" r="6" fill="#e85d4e"/>
+          <circle cx="100" cy="95" r="10" fill="#4a6cf7" opacity="0.6"/>
+          <circle cx="75" cy="115" r="8" fill="#4a6cf7" opacity="0.5"/>
+          <circle cx="125" cy="115" r="8" fill="#4a6cf7" opacity="0.5"/>
+          <circle cx="85" cy="140" r="8" fill="#4a6cf7" opacity="0.4"/>
+          <circle cx="115" cy="140" r="8" fill="#4a6cf7" opacity="0.4"/>
+          <line x1="100" y1="55" x2="100" y2="95" stroke="#e85d4e" stroke-width="2" opacity="0.6"/>
+          <line x1="70" y1="75" x2="100" y2="95" stroke="#e85d4e" stroke-width="2" opacity="0.6"/>
+          <line x1="130" y1="75" x2="100" y2="95" stroke="#e85d4e" stroke-width="2" opacity="0.6"/>
+          <line x1="100" y1="95" x2="75" y2="115" stroke="#4a6cf7" stroke-width="1" opacity="0.4"/>
+          <line x1="100" y1="95" x2="125" y2="115" stroke="#4a6cf7" stroke-width="1" opacity="0.4"/>
+          <line x1="75" y1="115" x2="85" y2="140" stroke="#4a6cf7" stroke-width="1" opacity="0.3"/>
+          <line x1="125" y1="115" x2="115" y2="140" stroke="#4a6cf7" stroke-width="1" opacity="0.3"/>
+          <line x1="75" y1="115" x2="115" y2="140" stroke="#4a6cf7" stroke-width="1" opacity="0.2"/>
+          <line x1="125" y1="115" x2="85" y2="140" stroke="#4a6cf7" stroke-width="1" opacity="0.2"/>
+        </svg>
+        ClawIntel
+      </a>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+    <div class="nav-links">
+      <a href="#agents">Agents</a>
+      <a href="#interfaces">Interfaces</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="https://github.com/sediq247/Claw-Intel" target="_blank">GitHub</a>
+      <a href="https://clawintel.up.railway.app" class="nav-cta" target="_blank">Launch Demo</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-logo">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 20L170 60V140L100 180L30 140V60L100 20Z" stroke="#4a6cf7" stroke-width="2" fill="none"/>
+          <path d="M100 20L170 60V140L100 180L30 140V60L100 20Z" stroke="#4a6cf7" stroke-width="1" fill="rgba(74,108,247,0.05)"/>
+          <circle cx="100" cy="55" r="8" fill="#e85d4e"/>
+          <circle cx="70" cy="75" r="6" fill="#e85d4e"/>
+          <circle cx="130" cy="75" r="6" fill="#e85d4e"/>
+          <circle cx="100" cy="95" r="10" fill="#4a6cf7" opacity="0.6"/>
+          <circle cx="75" cy="115" r="8" fill="#4a6cf7" opacity="0.5"/>
+          <circle cx="125" cy="115" r="8" fill="#4a6cf7" opacity="0.5"/>
+          <circle cx="85" cy="140" r="8" fill="#4a6cf7" opacity="0.4"/>
+          <circle cx="115" cy="140" r="8" fill="#4a6cf7" opacity="0.4"/>
+          <line x1="100" y1="55" x2="100" y2="95" stroke="#e85d4e" stroke-width="2" opacity="0.6"/>
+          <line x1="70" y1="75" x2="100" y2="95" stroke="#e85d4e" stroke-width="2" opacity="0.6"/>
+          <line x1="130" y1="75" x2="100" y2="95" stroke="#e85d4e" stroke-width="2" opacity="0.6"/>
+          <line x1="100" y1="95" x2="75" y2="115" stroke="#4a6cf7" stroke-width="1" opacity="0.4"/>
+          <line x1="100" y1="95" x2="125" y2="115" stroke="#4a6cf7" stroke-width="1" opacity="0.4"/>
+          <line x1="75" y1="115" x2="85" y2="140" stroke="#4a6cf7" stroke-width="1" opacity="0.3"/>
+          <line x1="125" y1="115" x2="115" y2="140" stroke="#4a6cf7" stroke-width="1" opacity="0.3"/>
+          <line x1="75" y1="115" x2="115" y2="140" stroke="#4a6cf7" stroke-width="1" opacity="0.2"/>
+          <line x1="125" y1="115" x2="85" y2="140" stroke="#4a6cf7" stroke-width="1" opacity="0.2"/>
+        </svg>
+      </div>
+      <div class="hero-badge">
+        <span class="pulse"></span>
+        Autonomous Multi-Agent Intelligence
+      </div>
+      <h1>Detect Threats Before<br>They <span>Strike</span></h1>
+      <p class="hero-subtitle">
+        ClawIntel is an AI-powered intelligence network of 5 specialized agents that continuously investigate, simulate, and evaluate digital assets across multiple blockchains — turning raw data into actionable verdicts in real time.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://github.com/sediq247/Claw-Intel" class="btn btn-primary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          Explore on GitHub
+        </a>
+        <a href="https://clawintel.up.railway.app" class="btn btn-secondary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Live Demo
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-value">5</div><div class="stat-label">AI Agents</div></div>
+        <div class="stat"><div class="stat-value">4</div><div class="stat-label">Chains</div></div>
+        <div class="stat"><div class="stat-value">3</div><div class="stat-label">Interfaces</div></div>
+        <div class="stat"><div class="stat-value">∞</div><div class="stat-label">Threats Tracked</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section fade-in">
+    <div class="section-header">
+      <div class="section-label">.</div>
+      <h2>The Crypto Battlefield</h2>
+      <p class="lead">Thousands of tokens launch daily. Most tools give you data. By the time you piece together the threat, the damage is done.</p>
+    </div>
+    <div class="threats-grid">
+      <div class="threat-card"><div class="threat-icon">🎭</div><h4>Rug Pulls</h4><p>Developers drain liquidity pools after attracting investors, leaving holders with worthless tokens.</p></div>
+      <div class="threat-card"><div class="threat-icon">🍯</div><h4>Honeypots</h4><p>Contracts that allow buying but block selling — trapping funds permanently inside.</p></div>
+      <div class="threat-card"><div class="threat-icon">🪤</div><h4>Liquidity Traps</h4><p>Fake liquidity depth that evaporates the moment you try to exit a position.</p></div>
+      <div class="threat-card"><div class="threat-icon">🔒</div><h4>Hidden Restrictions</h4><p>Blacklists, transfer limits, and admin-only functions buried deep in contract code.</p></div>
+      <div class="threat-card"><div class="threat-icon">⚠️</div><h4>Malicious Permissions</h4><p>Unlimited minting, hidden ownership transfers, and privileged backdoors.</p></div>
+      <div class="threat-card"><div class="threat-icon">🤖</div><h4>Fake Growth</h4><p>Artificial community signals, wash trading, and coordinated manipulation.</p></div>
+      <div class="threat-card"><div class="threat-icon">👤</div><h4>Repeat Scammers</h4><p>Known malicious deployers launching new tokens under fresh identities.</p></div>
+      <div class="threat-card"><div class="threat-icon">📉</div><h4>Market Manipulation</h4><p>Coordinated pump-and-dump schemes designed to extract value from retail.</p></div>
+    </div>
+  </section>
+
+  <!-- SOLUTION / AGENTS -->
+  <section class="section fade-in" id="agents">
+    <div class="section-header">
+      <div class="section-label">.</div>
+      <h2>Five Minds. One Mission.</h2>
+      <p class="lead">ClawIntel does not just display data — it reasons about it. Five specialized AI agents collaborate to investigate every dimension of risk.</p>
+    </div>
+    <div class="agents-grid">
+      <div class="agent-card nova">
+        <div class="agent-header"><div class="agent-avatar">N</div><div><div class="agent-name">Nova</div><div class="agent-role">Discovery & Surveillance</div></div></div>
+        <p class="agent-desc">Continuously monitors blockchain ecosystems for new tokens, liquidity formations, and abnormal market movements before they become visible.</p>
+        <div class="agent-capabilities"><span class="agent-cap">New Token Discovery</span><span class="agent-cap">DEX Monitoring</span><span class="agent-cap">Volume Anomalies</span><span class="agent-cap">Multi-Chain</span></div>
+        <p class="agent-quote">"I see everything before the market does."</p>
+      </div>
+      <div class="agent-card atlas">
+        <div class="agent-header"><div class="agent-avatar">A</div><div><div class="agent-name">Atlas</div><div class="agent-role">Behavioral Simulation</div></div></div>
+        <p class="agent-desc">Simulates real-world trading conditions to uncover hidden restrictions — buy tests, sell tests, transfer validation, and tax analysis.</p>
+        <div class="agent-capabilities"><span class="agent-cap">Buy/Sell Sim</span><span class="agent-cap">Honeypot Detect</span><span class="agent-cap">Tax Analysis</span><span class="agent-cap">Transfer Test</span></div>
+        <p class="agent-quote">"I test what they hope you never try."</p>
+      </div>
+      <div class="agent-card vega">
+        <div class="agent-header"><div class="agent-avatar">V</div><div><div class="agent-name">Vega</div><div class="agent-role">Contract Risk Intel</div></div></div>
+        <p class="agent-desc">Performs deep contract-level audits — ownership structures, mint authority, blacklists, privileged functions, and centralization scoring.</p>
+        <div class="agent-capabilities"><span class="agent-cap">Ownership Audit</span><span class="agent-cap">Mint Authority</span><span class="agent-cap">Blacklist Check</span><span class="agent-cap">Centralization Score</span></div>
+        <p class="agent-quote">"The contract never lies. I read every line."</p>
+      </div>
+      <div class="agent-card echo">
+        <div class="agent-header"><div class="agent-avatar">E</div><div><div class="agent-name">Echo</div><div class="agent-role">Historical Intelligence</div></div></div>
+        <p class="agent-desc">Builds persistent memory of deployers, wallets, and behavioral patterns — ensuring ClawIntel remembers what markets forget.</p>
+        <div class="agent-capabilities"><span class="agent-cap">Creator Profiles</span><span class="agent-cap">Wallet History</span><span class="agent-cap">Scam Patterns</span><span class="agent-cap">Reputation Score</span></div>
+        <p class="agent-quote">"I never forget a face — or a wallet."</p>
+      </div>
+      <div class="agent-card orion" style="grid-column:1/-1;max-width:600px;margin:0 auto;">
+        <div class="agent-header"><div class="agent-avatar">O</div><div><div class="agent-name">Orion</div><div class="agent-role">Decision Intelligence</div></div></div>
+        <p class="agent-desc">Synthesizes evidence from all agents, weighs conflicting signals, assigns confidence scores, and delivers the final verdict.</p>
+        <div class="verdict-demo"><span class="verdict-badge verdict-safe">SAFE</span><span class="verdict-badge verdict-warn">WARNING</span><span class="verdict-badge verdict-risk">HIGH RISK</span></div>
+        <p class="agent-quote" style="text-align:center;margin-top:1rem;">"I turn chaos into clarity."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section fade-in">
+    <div class="section-header">
+      <div class="section-label">.</div>
+      <h2>The Intelligence Pipeline</h2>
+      <p class="lead">From discovery to verdict — every token passes through the full agent network before a conclusion is reached.</p>
+    </div>
+    <div class="pipeline">
+      <div class="pipeline-step"><div class="num">01</div><p>Token Discovered</p></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="num">02</div><p>Agents Investigate</p></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="num">03</div><p>Evidence Shared</p></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="num">04</div><p>Context Retrieved</p></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="num">05</div><p>Verdict Generated</p></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="num">06</div><p>Streamed Live</p></div>
+    </div>
+  </section>
+
+  <!-- INTERFACES -->
+  <section class="section fade-in" id="interfaces">
+    <div class="section-header">
+      <div class="section-label">.</div>
+      <h2>Three Ways to Engage</h2>
+      <p class="lead">Whether you want passive monitoring, active investigation, or market-wide intelligence — ClawIntel has an interface for you.</p>
+    </div>
+    <div class="interfaces-grid">
+      <div class="interface-card">
+        <div class="interface-preview"><div class="icon">🕵️</div></div>
+        <div class="interface-body">
+          <h4>Detectives Room</h4>
+          <p>A live operational center where AI agents communicate discoveries, investigations, and verdicts as events unfold in real time.</p>
+          <div class="interface-features"><span>Live Feed</span><span>Agent Chat</span><span>Market Alerts</span><span>Auto-Updates</span></div>
+        </div>
+      </div>
+      <div class="interface-card">
+        <div class="interface-preview"><div class="icon">📊</div></div>
+        <div class="interface-body">
+          <h4>Market Intelligence Wall</h4>
+          <p>A market-wide overview of trending assets, top movers, AI-verified opportunities, and emerging risk signals.</p>
+          <div class="interface-features"><span>Trending</span><span>Top Gainers</span><span>Risk Signals</span><span>Opportunities</span></div>
+        </div>
+      </div>
+      <div class="interface-card">
+        <div class="interface-preview"><div class="icon">🔬</div></div>
+        <div class="interface-body">
+          <h4>Forensic Lab</h4>
+          <p>Submit any contract address for full multi-agent analysis with live reasoning, risk breakdowns, and final verdict synthesis.</p>
+          <div class="interface-features"><span>Manual Submit</span><span>Live Reasoning</span><span>Risk Breakdown</span><span>Verdict Report</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="section fade-in">
+    <div class="section-header">
+      <div class="section-label">.</div>
+      <h2>Watch ClawIntel Operate</h2>
+      <p class="lead">See the agents in action and try the live demo.</p>
+    </div>
+    <div class="demo-section">
+      <div class="demo-header">
+        <div class="demo-dot red"></div>
+        <div class="demo-dot yellow"></div>
+        <div class="demo-dot green"></div>
+        <span>clawintel.up.railway.app</span>
+      </div>
+      <div class="demo-body">
+        <div class="desktop-warning">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          For the best experience, please use a Desktop or PC to view the demo. The interface is optimized for larger screens.
+        </div>
+        <p>Experience the full intelligence pipeline. Submit a contract address and watch Nova, Atlas, Vega, Echo, and Orion collaborate in real time.</p>
+        <a href="https://clawintel.up.railway.app" class="btn btn-primary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Launch Live Demo
+        </a>
+        <div style="margin-top:1.5rem;">
+          <a href="https://youtu.be/VO9sCDh5PrU" class="btn btn-secondary btn-sm" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+            Watch on YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section fade-in" id="roadmap">
+    <div class="section-header">
+      <div class="section-label">.</div>
+      <h2>The Path Forward</h2>
+      <p class="lead">From autonomous intelligence to an incentivized, decentralized investigation network.</p>
+    </div>
+    <div class="roadmap-wrap">
+      <div class="roadmap-line"></div>
+
+      <!-- Phase 01 -->
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Phase 01 — Genesis</div>
+          <h3>Foundation</h3>
+          <p>Building the core intelligence layer. Five autonomous agents, multi-chain RPC infrastructure, and the first investigation interface.</p>
+          <div class="roadmap-features">
+            <span>Core Agent Architecture</span>
+            <span>Multi-Chain RPC</span>
+            <span>Forensic Lab MVP</span>
+            <span>Smart Contract Risk Engine</span>
+            <span>WebSocket Streaming</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 02 — CURRENT -->
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-content">
+          <div class="current-badge">Current</div>
+          <div class="roadmap-phase">Phase 02 — Awakening</div>
+          <h3>Live Intelligence</h3>
+          <p>Activating real-time operations. The Detectives Room goes live, the Market Wall surfaces opportunities, and behavioral simulation reaches full depth.</p>
+          <div class="roadmap-features">
+            <span>Detectives Room Live Ops</span>
+            <span>Market Intelligence Wall</span>
+            <span>Behavioral Simulation Engine</span>
+            <span>Historical Memory (Echo)</span>
+            <span>Real-Time Verdict Streaming</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 03 -->
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Phase 03 — Chain TBA</div>
+          <h3>On-Chain Verification</h3>
+          <p>Anchoring intelligence on-chain. Decentralized agent oracles, immutable investigation records, and community-validated verdict consensus.</p>
+          <div class="roadmap-features">
+            <span>Decentralized Agent Oracle</span>
+            <span>On-Chain Verdict Anchoring</span>
+            <span>Community Consensus Layer</span>
+            <span>Immutable Investigation Records</span>
+            <span>Cross-Protocol Integration</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 04 -->
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-content">
+          <div class="roadmap-phase">Phase 04 — Scan-Fi</div>
+          <h3>Incentivized Network</h3>
+          <p>Turning intelligence into an economy. Users earn by contributing scans, staking unlocks priority access, and the agent marketplace opens.</p>
+          <div class="roadmap-features">
+            <span>Scan-to-Earn Rewards</span>
+            <span>Staking for Priority Intel</span>
+            <span>Governance & Protocol Token</span>
+            <span>Agent Marketplace</span>
+            <span>Bounty Intelligence Network</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAINS -->
+  <section class="section fade-in">
+    <div class="section-header">
+      <div class="section-label">.</div>
+      <h2>Multi-Chain by Design</h2>
+      <p class="lead">Unified intelligence across the ecosystems that matter. More chains added through modular architecture.</p>
+    </div>
+    <div class="chains-grid">
+      <div class="chain-badge">⬡ Ethereum</div>
+      <div class="chain-badge">⬢ BNB Chain</div>
+      <div class="chain-badge">◯ Base</div>
+      <div class="chain-badge">◎ Solana</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section fade-in">
+    <h2>Ready to Investigate?</h2>
+    <p>Join the intelligence revolution. Star the repo, try the demo, or follow the journey.</p>
+    <div class="hero-ctas" style="justify-content:center;">
+      <a href="https://github.com/sediq247/Claw-Intel" class="btn btn-primary" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        Star on GitHub
+      </a>
+      <a href="https://clawintel.up.railway.app" class="btn btn-secondary" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Try the Demo
+      </a>
+    </div>
+    <div class="social-links">
+      <a href="https://x.com/intel_claw" class="social-link" target="_blank" title="X / Twitter">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://github.com/sediq247/Claw-Intel" class="social-link" target="_blank" title="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+      <a href="https://youtu.be/VO9sCDh5PrU" class="social-link" target="_blank" title="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>ClawIntel provides AI-generated intelligence for informational and research purposes only. Not financial advice.</p>
+    <p style="margin-top:0.5rem;">
+      <a href="https://github.com/sediq247/Claw-Intel" target="_blank">GitHub</a> ·
+      <a href="https://x.com/intel_claw" target="_blank">X / Twitter</a> ·
+      <a href="https://clawintel.up.railway.app" target="_blank">Live Demo</a> ·
+      <a href="https://youtu.be/VO9sCDh5PrU" target="_blank">YouTube</a>
+    </p>
+    <p style="margin-top:1rem; font-size:0.75rem;">MIT License · Built with autonomous intelligence</p>
+  </footer>
+
+  <script>
+    // THEME TOGGLE
+    (function() {
+      const toggle = document.getElementById('themeToggle');
+      const icon = document.getElementById('themeIcon');
+      const saved = localStorage.getItem('clawintel-theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+      function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        icon.textContent = theme === 'light' ? '🌙' : '☀️';
+        localStorage.setItem('clawintel-theme', theme);
+      }
+
+      if (saved) {
+        setTheme(saved);
+      } else if (prefersLight) {
+        setTheme('light');
+      } else {
+        setTheme('dark');
+      }
+
+      toggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        setTheme(current === 'light' ? 'dark' : 'light');
+      });
+    })();
+
+    // HERO CANVAS — Neural Network Constellation
+    (function() {
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      let mouse = { x: null, y: null };
+      const PARTICLE_COUNT = 60;
+      const CONNECTION_DIST = 120;
+      const MOUSE_DIST = 150;
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.5;
+          this.vy = (Math.random() - 0.5) * 0.5;
+          this.radius = Math.random() * 2 + 1;
+          this.opacity = Math.random() * 0.5 + 0.2;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+          if (mouse.x !== null) {
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if (dist < MOUSE_DIST) {
+              const force = (MOUSE_DIST - dist) / MOUSE_DIST;
+              this.vx += dx * force * 0.001;
+              this.vy += dy * force * 0.001;
+            }
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(74, 108, 247, ' + this.opacity + ')';
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+      canvas.addEventListener('mousemove', e => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+      function drawConnections() {
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if (dist < CONNECTION_DIST) {
+              const opacity = (1 - dist / CONNECTION_DIST) * 0.15;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = 'rgba(74, 108, 247, ' + opacity + ')';
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        const grad = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, width);
+        grad.addColorStop(0, 'rgba(74, 108, 247, 0.02)');
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+        drawConnections();
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // SCROLL ANIMATIONS
+    (function() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    })();
+
+    // NAV BACKGROUND ON SCROLL
+    (function() {
+      const nav = document.querySelector('nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+        } else {
+          nav.style.boxShadow = 'none';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
