@@ -1,421 +1,93 @@
 # ClawIntel
 
-**Autonomous Multi-Agent Intelligence for Real-Time Token Surveillance & Risk Assessment**
+**Six AI agents. Two rooms. One crypto intelligence organization.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-green.svg)](https://mongodb.com/)
+> We don't hunt scams. We read the chain.
 
-> *"The market never sleeps. Neither do we."*
+This repository is the **landing page** for ClawIntel. The application itself lives at
+[github.com/sediq247/Claw-Intel](https://github.com/sediq247/Claw-Intel).
 
----
-
-## 📑 Table of Contents
-
-- [The Problem](#-the-problem)
-- [Our solution](#-Why Intel Claw is here)
-- [What is ClawIntel?](#-what-is-clawintel)
-- [Vision](#-vision)
-- [How It Works](#-how-it-works)
-- [Agent Architecture](#-agent-architecture)
-- [Core Capabilities](#-core-capabilities)
-- [Intelligence Interfaces](#-intelligence-interfaces)
-- [Tech Stack](#-tech-stack)
-- [Supported Chains](#-supported-chains)
-- [Getting Started](#-getting-started)
-- [Use Cases](#-use-cases)
-- [Research Direction](#-research-direction)
-- [Disclaimer](#-disclaimer)
-- [License](#-license)
+- App: https://clawintel.up.railway.app
+- Demo video: https://youtu.be/aMuMSRfaj2s
+- X: https://x.com/intel_claw
+- Telegram: https://t.me/clawintel_ai
 
 ---
 
-##  The Problem
+## What is ClawIntel?
 
-Every single day, hundreds of new tokens drop across Ethereum, BNB Chain, Base, Solana, and beyond.
+ClawIntel is a multi-agent cryptocurrency intelligence platform. Instead of one AI model interpreting everything, a team of specialized agents investigates a token from different angles, challenges each other when the evidence conflicts, and produces one synthesized assessment. Every finding is tied to evidence, and missing data is never presented as a verified fact.
 
-Most of them will be dead within a week. A significant chunk are outright traps — honeypots, rugs, liquidity scams designed to bleed retail traders dry before vanishing into the blockchain.
+## The six agents
 
-**By the time the community figures it out, the money is gone and the devs are ghosts.**
+| Agent | Responsibility |
+| ----- | -------------- |
+| Nova | Market intelligence: discovery, liquidity and volume, unusual activity |
+| Atlas | Transaction mechanics: buy/sell paths, liquidity depth, slippage, exit feasibility |
+| Vega | Contract and market risk: ownership, minting, proxies, blacklists, fees, holder concentration |
+| Echo | Creator, deployer and wallet history |
+| Orion | Debate moderation and final synthesis |
+| Makto | Trading and portfolio: demo portfolio, position sizing, trade workflow |
 
-The threats are relentless:
+## The two rooms
 
--  **Rug pulls** — Dev drains liquidity and disappears
--  **Honeypots** — You can buy, but you can never sell
--  **Liquidity traps** — Fake depth, real losses
--  **Hidden transfer restrictions** — Blacklists that freeze your wallet
--  **Malicious contract permissions** — Mint functions that dilute holders to zero
--  **Fake community growth** — Bot armies manufacturing hype
--  **Repeat scam creators** — Same playbook, new ticker, new victims
--  **Coordinated market manipulation** — Pump groups, wash trading, exit liquidity
+- **War Room**: autonomous. Agents scan markets, open investigations, debate and publish findings to a persistent feed. You observe.
+- **Trading Room**: interactive. You submit token addresses, question the agents, and use a NEAR demo wallet (1,000 NEAR to start). Quotes expire after 30 seconds. The wallet is a demo: no real funds, keys or on-chain trades.
 
-Dashboards give you **data**. They don't give you **answers**.
+Each room has its own agent workers, context and AI provider settings.
 
-You are expected to manually decode hundreds of on-chain signals, cross-reference contract code, verify creator histories, and simulate trades — all while the clock ticks and the devs are already cashing out.
+## How an investigation works
 
-**Manual investigation doesn't scale. And in crypto, time is money.**
+Observe, select, investigate, gather evidence, exchange findings, challenge, synthesize (Orion), deliver. A backend orchestrator manages the process (status, retries, timeouts, saved events). It is infrastructure, not another AI voice.
 
----
+## Tech stack
 
-##  Why The Intel Claw is here?
+| Layer | Technology |
+| ----- | ---------- |
+| Backend | Python 3.12, FastAPI, Pydantic, SQLAlchemy 2 (async), Alembic |
+| Database | PostgreSQL |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Framer Motion |
+| AI providers | Google Gemini, OpenRouter, Cerebras (separate settings per room, fallback where configured) |
+| Data | DexScreener for live market data, optional CoinGecko enrichment |
+| Real time | WebSockets, events saved to PostgreSQL before delivery |
+| Deploy | Docker Compose, Dockerfile, Procfile |
 
-ClawIntel is not a dashboard. It is an **autonomous intelligence swarm** that never blinks.
+## How to run and test the app
 
-Five specialized AI agents operate in concert — continuously scanning the chain, simulating trades, dissecting contracts, profiling creators, and rendering verdicts in real time. Every investigation is a full-spectrum analysis. Every verdict is explainable. Every signal is preserved in memory.
-
-Instead of drowning you in charts and raw logs, ClawIntel delivers **actionable intelligence** — clear, fast, and backed by evidence.
-
-> **Our mission:**
->
-> *Detect the trap before you step in it. Surface the signal before the noise drowns it out. Make elite-grade intelligence accessible to everyone.*
-
----
-
-##  What is ClawIntel?
-
-ClawIntel is an AI-powered multi-agent intelligence platform engineered to investigate, monitor, and evaluate digital assets across multiple blockchain ecosystems in real time.
-
-The platform deploys a coordinated network of autonomous agents — each a specialist in its domain — that collaborate through a shared intelligence pipeline. Together they form a continuously operating surveillance and analysis system capable of:
-
-- Discovering emerging tokens the moment they hit the chain and began gaining attraction
-- Simulating buy/sell behavior to expose hidden restrictions
-- Dissecting smart contract architecture for structural risks
-- Building persistent profiles of token creators and their histories
-- Detecting recurring scam patterns and repeat offenders
-- Generating human-readable, evidence-backed verdicts
-- Streaming live intelligence to users as investigations unfold
-
-**This is not analytics. This is autonomous reasoning.**
-
----
-
-## 🎯 Vision
-
-We believe the next generation of blockchain intelligence will not be built on dashboards.
-
-It will be built on **autonomous systems** that think, remember, collaborate, and explain — operating 24/7 across every chain, every DEX, every launch.
-
-Systems that don't just show you what happened. They tell you what it means. And they tell you **before** it costs you.
-
-ClawIntel is a step toward that future.
-
-Our long-term mission is to build an intelligence layer for decentralized ecosystems — one that learns from historical behavior, adapts to emerging threats, and empowers humans to navigate increasingly complex digital markets with clarity and confidence.
-
----
-
-## ⚙️ How It Works
-
-When a token is discovered or submitted for forensic analysis, it enters the ClawIntel pipeline:
-
-1. **Discovery** — Nova spots the token across the chain
-2. **Simulation** — Atlas stress-tests buy/sell behavior without spending gas
-3. **Analysis** — Vega dissects the contract for structural risks
-4. **Memory** — Echo retrieves the creator's full on-chain history
-5. **Synthesis** — Orion weighs all evidence and renders a verdict
-6. **Delivery** — Results stream live to the Detectives Room, Market Wall, and Forensic Lab
-
-Every stage is observable. Every agent speaks. Every verdict is traceable.
-
----
-
-## 🧠 Agent Architecture
-
-ClawIntel operates through **five specialized AI agents**. Each performs independent reasoning before contributing to the final investigation outcome.
-
-### 👁 Nova — The Scout
-**Role:** Discovery & Market Surveillance
-
-Nova is the eyes and ears of the operation. She never sleeps, never blinks, and never misses a launch that started gaining traction.
-
-| Capability | Description |
-|------------|-------------|
-| New token discovery | Identifies freshly deployed assets across chains |
-| Liquidity pair detection | Tracks new liquidity pool formations in real time |
-| DEX monitoring | Watches decentralized exchange activity across ecosystems |
-| Early market movement | Detects abnormal volume and price action |
-| Multi-chain surveillance | Monitors all supported blockchains simultaneously |
-| Volume anomaly identification | Flags suspicious trading patterns before they trend |
-
-*Nova's mission: see everything first.*
-
----
-
-###  Atlas — The Tester
-**Role:** Behavioral Simulation Engine
-
-Atlas doesn't read the whitepaper. He reads the bytecode. And then he tries to break it.
-
-| Capability | Description |
-|------------|-------------|
-| Buy simulations | Tests token purchase functionality via `eth_call` |
-| Sell simulations | Verifies token sellability — the honeypot test |
-| Honeypot detection | Identifies trap contracts that lock your funds |
-| Liquidity validation | Checks pool depth, lock status, and withdrawal risks |
-| Transfer testing | Validates peer-to-peer transfer paths |
-| Tax analysis | Detects hidden transaction fees and dynamic taxes |
-| Trading restriction detection | Finds transfer limits, blacklists, and pausable functions |
-
-*Atlas focuses on behavioral truth — not what the contract claims, but what it actually does.*
-
----
-
-###  Vega — The Analyst
-**Role:** Contract Risk Intelligence
-
-Vega reads between the lines of every smart contract. If there's a backdoor, she finds it.
-
-| Capability | Description |
-|------------|-------------|
-| Ownership analysis | Examines contract ownership and admin privileges |
-| Mint authority detection | Identifies unlimited minting risks and inflation vectors |
-| Blacklist verification | Checks for wallet blacklisting and exclusion functions |
-| Privileged function discovery | Maps every admin-only capability in the contract |
-| Liquidity control assessment | Evaluates LP token ownership and rug mechanisms |
-| Centralization analysis | Scores decentralization and trustlessness metrics |
-| Governance risk evaluation | Reviews governance mechanisms and upgrade paths |
-
-*Vega identifies structural risks hidden in plain sight.*
-
----
-
-###  Echo — The Archivist
-**Role:** Historical Intelligence & Creator Profiling
-
-Echo never forgets. Every creator. Every token. Every rug. It's all in the archive.
-
-| Capability | Description |
-|------------|-------------|
-| Creator profiling | Builds persistent profiles of deployer wallets |
-| Wallet history analysis | Tracks historical transaction patterns across chains |
-| Deployment pattern detection | Identifies repeated scam behaviors and MOs |
-| Historical scam associations | Links new tokens to known malicious actors |
-| Behavioral fingerprinting | Creates unique signatures for repeat offenders |
-| Reputation scoring | Calculates dynamic trust scores over time |
-| Predictive intelligence | Forecasts likely outcomes based on historical patterns |
-
-*Echo ensures that ClawIntel remembers what the market forgets.*
-
----
-
-###  Orion — The Judge
-**Role:** Decision Intelligence Layer
-
-Orion has the final word. He weighs every piece of evidence, every agent's finding, every historical signal — and delivers a verdict you can act on.
-
-| Capability | Description |
-|------------|-------------|
-| Evidence aggregation | Compiles findings from all four agents |
-| Multi-agent reasoning | Weighs conflicting signals and resolves contradictions |
-| Confidence scoring | Assigns calibrated confidence levels to every verdict |
-| Risk explanation | Generates human-readable justifications with evidence |
-| Verdict generation | Produces clear, actionable final assessments |
-
-**Verdict Outcomes:**
-
-| Verdict | Meaning | Action |
-|---------|---------|--------|
-| 🟢 **SAFE** | No significant risks detected | Monitor with confidence |
-| 🟡 **WARNING** | Caution advised — mixed signals | Investigate further before committing |
-| 🔴 **HIGH RISK** | Malicious indicators present | Avoid. Do not interact. |
-
-*Orion transforms raw intelligence into clear, decisive conclusions.*
-
----
-
-##  Core Capabilities
-
-| Feature | Description |
-|---------|-------------|
-| **Real-Time Token Discovery** | Continuous autonomous surveillance of emerging digital assets |
-| **Behavioral Simulation** | Gasless transaction simulation to expose hidden restrictions |
-| **Smart Contract Intelligence** | Deep contract investigation for structural and permission risks |
-| **Creator Intelligence** | Persistent reputation tracking and pattern detection for deployers |
-| **AI Verdict Generation** | Explainable risk assessments via multi-agent collaboration |
-| **Live Intelligence Streaming** | Real-time WebSocket updates as investigations unfold |
-| **Multi-Chain Monitoring** | Unified intelligence across Ethereum, BSC, Base, and Solana |
-| **Forensic Lab** | Manual investigation mode for user-submitted contracts |
-| **Persistent Memory** | Historical data and creator profiles preserved across sessions |
-
----
-
-##  Intelligence Interfaces
-
-###  Detectives Room
-The live operational nerve center. Watch Nova, Atlas, Vega, Echo, and Orion communicate, debate, and investigate in real time as events unfold across the chain.
-
-**Features:**
-- Real-time agent communication and reasoning
-- Live investigation feed with stage-by-stage progress
-- Market alerts and anomaly notifications
-- Autonomous intelligence updates
-- Full audit trail of every agent's contribution
-
----
-
-###  Market Intelligence Wall
-A market-wide command center displaying:
-
-- Tokens discovered by the agent swarm
-- Completed investigations with verdicts
-- AI-verified opportunities
-- Emerging risk signals and scam alerts
-- Real-time market activity and volume anomalies
-
----
-
-### 🔬 Forensic Lab
-Submit any contract address for a full multi-agent forensic investigation.
-
-**Features:**
-- Manual investigation triggers
-- Live agent reasoning and evidence presentation
-- Detailed risk breakdowns by category
-- Historical intelligence retrieval
-- Final verdict synthesis with confidence scoring
-
----
-
-##  Tech Stack
-
-| Layer | Technologies |
-|-------|-------------|
-| **Server** | Python, aiohttp, WebSocket, REST API |
-| **Intelligence Engine** | Python, Async Multi-Agent Orchestration, Blockchain RPC |
-| **Database** | MongoDB (persistent queue, creator profiles, investigation history) |
-| **AI Systems** | Google Gemini for natural language reasoning and agent personas |
-| **Data Sources** | DexScreener, Multi-Chain RPC Providers, Block Explorers (Etherscan, BscScan) |
-| **Frontend** | HTML5, CSS3, JavaScript (Vanilla) |
-
----
-
-##  Supported Chains
-
-- **Ethereum** — The foundation of DeFi. Primary surveillance target.
-- **BNB Chain** — High-volume retail market with significant scam activity.
-- **Base** — Coinbase's L2. Fastest-growing ecosystem for new token launches.
-- **Solana** — High-speed alternative L1. Major memecoin and DeFi activity.
-
-*ClawIntel focuses on the four chains where 80% of new token volume and risk concentration occurs. Additional ecosystems can be integrated through the modular agent architecture.*
-
----
-
-##  Getting Started
-
-### Prerequisites
-- Python 3.9+
-- MongoDB instance (local or MongoDB Atlas)
-- RPC endpoints for target chains (public free tiers work for testing)
-
-### 1. Clone the Repository
+Requirements: Docker Desktop with Compose, and API keys for the AI providers you want to use.
 
 ```bash
 git clone https://github.com/sediq247/Claw-Intel.git
 cd Claw-Intel
+cp .env.example .env      # add your provider keys
+docker compose up --build
 ```
 
-### 2. Install Dependencies
+Then check:
+
+1. Open http://localhost:6548 to use the app.
+2. Open http://localhost:6548/health. It reports database and provider status without exposing secrets.
+3. War Room: watch agents scan and debate.
+4. Trading Room: submit a token address, ask the team questions, request a demo quote and approve or reject it.
+
+Run without Docker:
 
 ```bash
 pip install -r requirements.txt
+alembic upgrade head
+uvicorn backend.app.main:app --reload --port 8000
+
+cd frontend && npm install && npm run dev   # Node 20.19+ or 22.12+
 ```
 
-### 3. Configure Environment
+Add `http://localhost:6548` to `ALLOWED_ORIGINS`. For automated tests, install `requirements-dev.txt` and run `pytest` from the repo root.
 
-Create a `.env` file in the project root:
+## Working on this landing page
 
-```env
-# Server
-PORT=3000
+It is a single static file. Open `index.html` in a browser, or deploy the folder to any static host (the project is on Vercel). It follows the visitor's light or dark setting.
 
-# AI
-GEMINI_API_KEY=your_api_key_here
-GEMINI_MODEL=your_gemini_model
+## Disclaimer
 
-# Database
-MONGODB_URI=your_mongodb_connection_string
+ClawIntel is an experimental research platform. Agent output is informational, can be wrong, and is not financial advice. The Trading Room uses a demo wallet, not real holdings. Verify everything yourself.
 
-# RPC Providers (public free endpoints work for low-volume testing)
-ETH_RPC_URL=https://ethereum-rpc.publicnode.com
-BSC_RPC_URL=https://bsc-rpc.publicnode.com
-BASE_RPC_URL=https://base-rpc.publicnode.com
-SOLANA_RPC_URL=https://solana-rpc.publicnode.com
-
-# Optional: Block Explorer APIs (for deeper creator history analysis)
-ETHERSCAN_API_KEY=your_etherscan_key
-BSCSCAN_API_KEY=your_bscscan_key
-
-# Optional: Tenderly (for advanced transaction simulation)
-TENDERLY_API_KEY=your_tenderly_key
-TENDERLY_ACCOUNT=your_account
-TENDERLY_PROJECT=your_project
-```
-
-### 4. Start the Application
-
-```bash
-python main.py
-```
-
-Open your browser at: [http://localhost:3000](http://localhost:3000)
-
----
-
-##  Use Cases
-
-ClawIntel is built for:
-
--  **Crypto Intelligence Operations** — Autonomous surveillance and threat detection
--  **Token Due Diligence** — Pre-investment risk assessment
--  **Smart Contract Investigation** — Deep security analysis
--  **Risk Assessment** — Real-time verdict generation
--  **Web3 Security Research** — Pattern discovery and threat modeling
--  **Creator Tracking** — Reputation monitoring and repeat offender detection
--  **Market Monitoring** — Early anomaly detection
--  **Autonomous AI Research** — Multi-agent system experimentation
--  **Blockchain Intelligence Workflows** — End-to-end investigation pipelines
-
----
-
-##  Research Direction
-
-ClawIntel is more than a crypto analysis platform. It is a living research initiative into the future of autonomous multi-agent intelligence.
-
-We are actively exploring:
-
-- **Persistent observation** — Agents that never stop watching
-- **Collaborative reasoning** — Multiple specialists converging on truth
-- **Memory-driven intelligence** — Systems that learn from history
-- **Explainable decision-making** — Verdicts you can verify and trust
-- **Predictive modeling** — Forecasting outcomes before they happen
-
-The project demonstrates how specialized AI agents can work together to investigate complex, high-stakes environments in real time — producing conclusions that no single system could generate alone.
-
----
-
-## ⚠️ Disclaimer
-
-ClawIntel provides AI-generated intelligence for **informational and research purposes only**.
-
-Nothing produced by the platform should be interpreted as financial advice, investment guidance, trading recommendations, or guarantees of future outcomes.
-
-**Users remain fully responsible for their own decisions, actions, and risk management.**
-
-Always conduct your own research. Never invest more than you can afford to lose. The blockchain is immutable — mistakes are permanent.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-See the [LICENSE](LICENSE) file for more information.
-
----
-
-<div align="center">
-
-**Built with precision. Operates with purpose. Never sleeps.**
-
-*ClawIntel © 2026*
-
-</div>
+MIT License.
