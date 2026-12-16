@@ -1,0 +1,3 @@
+# Zecto marketing website
+Static site: `build.py` (layout, helpers, metadata), `pages_content.py` (Home, Roadmap, Get Started), `legal_content.py` (Privacy, Terms, Disclaimer), `style_base.css` + `style_extra.css`, `site.js`, `brand.py`, `icons_data.py`, `icons.py`, `assets_src/`. Output: `dist/` (deploy this folder only).
+Build: `SITE_URL=https://your-domain python3 build.py` then `python3 audit.py`. See `IMPLEMENTATION_REPORT.md` for decisions, verification and open items. `hosting/` holds header configs for Vercel and nginx (Netlify/Cloudflare use `dist/_headers`). `bundle.py` makes a single-file preview only.
